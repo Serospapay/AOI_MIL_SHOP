@@ -1,0 +1,370 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #556b2f; /* Olive Drab */
+    --color-primary-hover: #6b8440;
+    --color-secondary: #1a1d29; /* Dark Gunmetal */
+    --color-background: #0a0a0a; /* Deep Matte Black */
+    --color-surface: #1a1d29; /* Dark Gunmetal */
+    --color-text: #E0E0E0;
+    --color-text-muted: #8B8B8B;
+    --color-signal: #ff6b35; /* Signal Orange */
+    --shadow-hud: 0 0 10px rgba(130, 113, 88, 0.1);
+    --glass-bg: rgba(10, 10, 10, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  * {
+    @apply border-military-grey;
+    box-sizing: border-box;
+  }
+
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Запобігання layout shift при завантаженні */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    /* Запобігання layout shift */
+    contain: layout style paint;
+  }
+
+  /* Стабільні розміри для динамічного контенту */
+  [data-dynamic-content] {
+    contain: layout style;
+    will-change: contents;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #0a0a0a; /* Базовий колір для запобігання мигання */
+    overflow-x: hidden;
+    width: 100%;
+    /* Запобігання FOUT (Flash of Unstyled Text) */
+    font-display: block;
+  }
+  
+  body {
+    @apply text-gray-200 antialiased;
+    font-family: var(--font-inter), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    /* Запобігання layout shift */
+    min-height: 100vh;
+    /* Оптимізація рендерингу */
+    contain: layout style;
+    /* Тактичний фон з градієнтом та патерном */
+    background-color: #0a0a0a; /* Базовий колір для fallback */
+    background-image: 
+      /* Геометричний патерн - сітка */
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      /* Радіальні градієнти для глибини */
+      radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26, 29, 41, 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(21, 22, 32, 0.3) 0%, transparent 60%),
+      /* Вертикальний градієнт */
+      linear-gradient(180deg, #0a0a0a 0%, #0d0d10 25%, #0f0f12 50%, #0d0d10 75%, #0a0a0a 100%);
+    background-size: 
+      50px 50px, /* Розмір сітки */
+      50px 50px,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+    background-position:
+      0 0,
+      0 0,
+      center top,
+      center bottom,
+      center center;
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-gray-100 uppercase tracking-tactical;
+    font-family: var(--font-rajdhani), var(--font-orbitron), 'Rajdhani', 'Orbitron', sans-serif;
+    line-height: 1.5;
+  }
+}
+
+@layer components {
+  /* Smoked Glassmorphism ефект */
+  .glass-smoked {
+    background-color: rgba(10, 10, 10, 0.85); /* Базовий колір для fallback */
+    background-image: 
+      /* Геометрична сітка */
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      /* Легкий радіальний градієнт */
+      radial-gradient(ellipse 100% 50% at 50% 0%, rgba(26, 29, 41, 0.3) 0%, transparent 70%);
+    background-size: 
+      50px 50px, /* Розмір сітки */
+      50px 50px,
+      100% 100%;
+    background-position:
+      0 0,
+      0 0,
+      center top;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(85, 107, 47, 0.3); /* Хакі колір */
+  }
+
+  .glass-smoked-light {
+    background: rgba(10, 10, 10, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(85, 107, 47, 0.25); /* Хакі колір */
+  }
+
+  /* Тактичні кнопки - строгі форми, мінімальне заокруглення */
+  .btn-tactical {
+    @apply relative px-8 py-4 bg-stealth-olive text-white 
+           font-bold uppercase tracking-widest text-xs
+           rounded-sm border border-stealth-border
+           transition-all duration-300 ease-in-out
+           hover:bg-stealth-olive-light hover:border-stealth-olive-light
+           hover:shadow-glow-olive active:translate-y-[1px]
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    contain: layout style paint;
+    will-change: background-color, border-color, transform;
+  }
+  
+  .btn-tactical-secondary {
+    @apply relative px-8 py-4 bg-transparent text-stealth-olive 
+           font-bold uppercase tracking-widest text-xs
+           rounded-sm border border-stealth-border
+           transition-all duration-300 ease-in-out
+           hover:bg-stealth-olive/10 hover:border-stealth-olive
+           hover:shadow-glow-olive active:translate-y-[1px];
+    contain: layout style paint;
+    will-change: background-color, border-color, transform;
+  }
+
+  .btn-signal {
+    @apply relative px-8 py-4 bg-stealth-signal text-white 
+           font-bold uppercase tracking-widest text-xs
+           rounded-sm border border-stealth-signal
+           transition-all duration-300 ease-in-out
+           hover:bg-stealth-signal-dark hover:shadow-glow-signal
+           active:translate-y-[1px];
+    contain: layout style paint;
+    will-change: background-color, border-color, transform;
+  }
+  
+  /* Тактичні картки - Flat design з glassmorphism */
+  .card-tactical {
+    @apply glass-smoked rounded-sm p-4 sm:p-5
+           transition-all duration-300 relative overflow-hidden;
+    contain: layout style paint;
+    will-change: transform, border-color;
+  }
+
+  .card-tactical:hover {
+    @apply border-stealth-border-hover shadow-glass;
+    background: rgba(10, 10, 10, 0.75);
+  }
+  
+  /* Тактичні інпути */
+  .input-tactical {
+    @apply w-full px-4 py-3 rounded-none bg-military-black border border-military-grey
+           text-gray-100 placeholder-military-drab
+           focus:outline-none focus:border-military-coyote focus:ring-0
+           transition-all duration-200;
+  }
+  
+  /* Заголовки */
+  .heading-tactical {
+    @apply font-bold text-military-coyote tracking-tactical-wide uppercase border-l-4 border-military-coyote pl-4;
+  }
+  
+  .heading-section {
+    @apply text-3xl md:text-4xl font-black text-gray-100 mb-12 tracking-tactical-wide uppercase;
+    border-bottom: 2px solid theme('colors.military.grey');
+    display: inline-block;
+    padding-bottom: 0.5rem;
+  }
+  
+  /* Контейнер */
+  .container-tactical {
+    @apply container mx-auto px-4 sm:px-6 lg:px-8 xl:px-12;
+    max-width: 1400px;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: visible; /* Дозволяємо бейджам виходити вертикально */
+    contain: layout style;
+  }
+
+  /* Запобігання overflow на всіх основних контейнерах */
+  main {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    contain: layout style;
+    /* Запобігання layout shift */
+    min-height: calc(100vh - 80px); /* Висота header */
+  }
+
+  /* Запобігання overflow на всіх flex контейнерах */
+  .flex {
+    min-width: 0;
+    contain: layout style;
+  }
+
+  /* Запобігання overflow на grid */
+  .grid {
+    min-width: 0;
+    max-width: 100%;
+    contain: layout style;
+  }
+
+  /* Стабільність для glass-smoked елементів */
+  .glass-smoked,
+  .glass-smoked-light {
+    contain: layout style;
+    will-change: transform;
+    overflow: visible; /* Дозволяємо бейджам виходити за межі */
+  }
+
+  /* Header має дозволяти overflow для бейджів */
+  header {
+    overflow: visible !important;
+    overflow-x: hidden !important; /* Але забороняємо горизонтальний скрол */
+  }
+
+  /* Nav має дозволяти overflow для бейджів */
+  nav {
+    overflow: visible !important;
+  }
+
+  /* Lightbox стилі */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Плавна анімація для модального вікна */
+  [data-lightbox] {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  [data-lightbox-image] {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  /* Приховати scrollbar для мініатюр */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Flex контейнери в header не повинні обрізати бейджі */
+  header .flex {
+    overflow: visible !important;
+  }
+
+  /* Стабільність для карток */
+  .card-tactical {
+    contain: layout style paint;
+  }
+
+  /* Bento Grid стиль */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    contain: layout style;
+  }
+
+  @media (min-width: 768px) {
+    .bento-grid {
+      gap: 2rem;
+    }
+  }
+  
+  /* Розділювач */
+  .divider-tactical {
+    @apply border-t border-military-grey my-12 relative;
+  }
+
+  .divider-tactical::after {
+    content: '[ SYSTEM_DIVIDER ]';
+    @apply absolute -top-3 left-1/2 -translate-x-1/2 bg-military-black px-4 text-[10px] text-military-drab font-mono;
+  }
+}
+
+@layer utilities {
+  .clip-path-tactical {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+  
+  .hud-border {
+    @apply border border-military-coyote/30 relative;
+  }
+
+  .hud-corner {
+    @apply absolute w-2 h-2 border-military-coyote;
+  }
+
+  /* Запобігання горизонтальному скролу */
+  .no-horizontal-scroll {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  /* Стабільність для всіх Link елементів */
+  a {
+    contain: layout style;
+    display: inline-block;
+    pointer-events: auto !important;
+    cursor: pointer;
+  }
+  
+  /* Гарантуємо, що посилання завжди клікабельні */
+  a[href] {
+    pointer-events: auto !important;
+    z-index: auto;
+  }
+
+  /* Запобігання layout shift для всіх інтерактивних елементів */
+  button {
+    contain: layout style paint;
+    will-change: transform, background-color, border-color;
+  }
+
+  /* Стабільність для всіх input елементів */
+  input, select, textarea {
+    contain: layout style;
+  }
+}
